@@ -1,0 +1,61 @@
+Before you open Google Antigravity or write any HTML, you need a clear blueprint. Building a landing page without a defined structure usually leads to endless tweaking and lost time.
+
+For **SHOKPA**, the landing page needs to serve two main goals: test user interest in fast FMCG delivery and build a waitlist of potential shoppers (and even vendors) in Tanzania.
+
+Here is a structured framework for the landing page before you start coding or prompting.
+
+---
+
+## Landing Page Structure Blueprint
+
+### 1. Hero Section (Above the Fold)
+
+* **Main Headline:** Bold, clear value proposition.
+> *Fresh essentials, delivered to your door in minutes.*
+
+
+* **Subheadline:** Focus on convenience for students, workers, and busy people.
+> *Skip the walk. Get your favorite snacks, breakfast cereals, and packaged goods delivered straight from local shops.*
+
+
+* **Primary Call to Action (CTA):** Email/Phone input with a button: `[ Join the Waitlist ]` or `[ Get Early Access ]`.
+* **Visual Concept:** Clean, vibrant hero image or mockup showing a smartphone with the SHOKPA app alongside a fast delivery rider holding packaged goods. *(A simple thumbs-up icon/logo next to the SHOKPA name as planned).*
+
+### 2. The Problem & Solution
+
+* **The Problem:** Long walks, lost time, and inconvenient grocery runs when you're busy or far from major markets.
+* **The Solution:** SHOKPA connects you directly to nearby top vendors. You order in a few taps; we handle the pickup and fast delivery.
+
+### 3. How It Works (3 Simple Steps)
+
+1. **Browse Nearby Shops:** Pick your favorite packaged foods, snacks, or beverages.
+2. **Order & Track:** Pay via Mobile Money or Cash on Delivery.
+3. **Fast Delivery:** A local rider picks up your pre-packed items and brings them straight to you.
+
+### 4. Vendor / Partner Callout (Secondary Focus)
+
+* **Headline:** *Own a store or kiosk? Partner with SHOKPA.*
+* **Short Copy:** Expand your customer reach without changing how you run your store.
+* **CTA Button:** `[ Become a Partner Vendor ]` (links to a simple sign-up form).
+
+### 5. Trust & Community (Social Proof)
+
+* Simple indicators: *"Launching soon in Tanzania"* or *"Powered by local neighborhood vendors."*
+* Social impact badge: *"Supporting local shops and youth delivery networks."*
+
+---
+
+## Recommended Web Tech Stack
+
+Since you plan to log this on GitHub and develop via Antigravity, keep the initial stack lightweight and fast:
+
+* **HTML5 + Tailwind CSS:** For clean, modern styling without heavy framework overhead.
+* **JavaScript (ES6):** For lightweight interactions (like modal popups or form validation).
+* **Form Handling:** Formspree, Supabase, or Firebase to collect waitlist emails/phones without needing a full backend server yet.
+
+---
+
+## Next Steps
+
+1. Review this landing page structure. Does this flow match what you want to communicate to early visitors?
+2. Once approved, we can generate the exact HTML and Tailwind CSS code snippets so you can drop them into Antigravity and push them straight to your GitHub repository.
