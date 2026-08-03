@@ -1,6 +1,6 @@
 Before you open Google Antigravity or write any HTML, you need a clear blueprint. Building a landing page without a defined structure usually leads to endless tweaking and lost time.
 
-For **SHOKPA**, the landing page needs to serve two main goals: test user interest in fast FMCG delivery and build a waitlist of potential shoppers (and even vendors) in Tanzania.
+For **SHKOPA**, the landing page needs to serve two main goals: test user interest in fast FMCG delivery and build a waitlist of potential shoppers (and even vendors) in Tanzania.
 
 Here is a structured framework for the landing page before you start coding or prompting.
 
@@ -19,12 +19,12 @@ Here is a structured framework for the landing page before you start coding or p
 
 
 * **Primary Call to Action (CTA):** Email/Phone input with a button: `[ Join the Waitlist ]` or `[ Get Early Access ]`.
-* **Visual Concept:** Clean, vibrant hero image or mockup showing a smartphone with the SHOKPA app alongside a fast delivery rider holding packaged goods. *(A simple thumbs-up icon/logo next to the SHOKPA name as planned).*
+* **Visual Concept:** Clean, vibrant hero image or mockup showing a smartphone with the SHKOPA app alongside a fast delivery rider holding packaged goods. *(A simple thumbs-up icon/logo next to the SHKOPA name as planned).*
 
 ### 2. The Problem & Solution
 
 * **The Problem:** Long walks, lost time, and inconvenient grocery runs when you're busy or far from major markets.
-* **The Solution:** SHOKPA connects you directly to nearby top vendors. You order in a few taps; we handle the pickup and fast delivery.
+* **The Solution:** SHKOPA connects you directly to nearby top vendors. You order in a few taps; we handle the pickup and fast delivery.
 
 ### 3. How It Works (3 Simple Steps)
 
@@ -34,7 +34,7 @@ Here is a structured framework for the landing page before you start coding or p
 
 ### 4. Vendor / Partner Callout (Secondary Focus)
 
-* **Headline:** *Own a store or kiosk? Partner with SHOKPA.*
+* **Headline:** *Own a store or kiosk? Partner with SHKOPA.*
 * **Short Copy:** Expand your customer reach without changing how you run your store.
 * **CTA Button:** `[ Become a Partner Vendor ]` (links to a simple sign-up form).
 

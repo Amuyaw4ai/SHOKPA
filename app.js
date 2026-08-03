@@ -1,4 +1,4 @@
-/* SHOKPA Landing Page Logic */
+/* SHKOPA Landing Page Logic */
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
@@ -15,7 +15,7 @@ function initThemeToggle() {
   const themeIcon = document.getElementById('themeIcon');
   
   // Default is dark mode
-  const savedTheme = localStorage.getItem('shokpa-theme') || 'dark';
+  const savedTheme = localStorage.getItem('shkopa-theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeIcon(savedTheme);
 
@@ -24,7 +24,7 @@ function initThemeToggle() {
       const currentTheme = document.documentElement.getAttribute('data-theme');
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('shokpa-theme', newTheme);
+      localStorage.setItem('shkopa-theme', newTheme);
       updateThemeIcon(newTheme);
     });
   }
@@ -121,7 +121,7 @@ function initWaitlistForms() {
       const area = document.getElementById('shopperArea').value;
 
       saveWaitlistEntry({ type: 'shopper', name, contact, area });
-      showToast('🚀 VIP Early Access confirmed! Welcome to SHOKPA.');
+      showToast('🚀 VIP Early Access confirmed! Welcome to SHKOPA.');
       closeModal();
       modalShopperForm.reset();
     });
@@ -147,9 +147,9 @@ function initWaitlistForms() {
   }
 
   function saveWaitlistEntry(entry) {
-    const existing = JSON.parse(localStorage.getItem('shokpa_waitlist') || '[]');
+    const existing = JSON.parse(localStorage.getItem('shkopa_waitlist') || '[]');
     existing.push({ ...entry, timestamp: new Date().toISOString() });
-    localStorage.setItem('shokpa_waitlist', JSON.stringify(existing));
+    localStorage.setItem('shkopa_waitlist', JSON.stringify(existing));
   }
 }
 
@@ -165,7 +165,7 @@ function initHowItWorksTabs() {
     1: {
       number: 'STEP 01 / BROWSE',
       title: 'Select Packaged Goods from Local Dukas',
-      desc: 'Open SHOKPA and pick your essential FMCG items—cereals, snacks, instant noodles, or cold beverages—from top provision stores in your neighborhood.',
+      desc: 'Open SHKOPA and pick your essential FMCG items—cereals, snacks, instant noodles, or cold beverages—from top provision stores in your neighborhood.',
       icon: '🛒'
     },
     2: {
