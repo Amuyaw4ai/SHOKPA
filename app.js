@@ -95,6 +95,20 @@ function initModalLogic() {
   }
 }
 
+/* Input Sanitization & Security Helper (Action 3 / OWASP XSS Guard) */
+function sanitizeInput(str) {
+  if (typeof str !== 'string') return '';
+  return str
+    .trim()
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;')
+    .replace(/\//g, '&#x2F;')
+    .slice(0, 300); // Cap string length to prevent overflow attacks
+}
+
 /* Form Submission & Storage */
 function initWaitlistForms() {
   const heroQuickForm = document.getElementById('heroQuickForm');
@@ -106,7 +120,8 @@ function initWaitlistForms() {
       e.preventDefault();
       const input = heroQuickForm.querySelector('input');
       if (input && input.value.trim()) {
-        saveWaitlistEntry({ type: 'shopper', contact: input.value.trim(), source: 'hero' });
+        const cleanContact = sanitizeInput(input.value);
+        saveWaitlistEntry({ type: 'shopper', contact: cleanContact, source: 'hero' });
         showToast('🎉 You are on the VIP waitlist! We will notify you at launch.');
         input.value = '';
       }
@@ -116,9 +131,9 @@ function initWaitlistForms() {
   if (modalShopperForm) {
     modalShopperForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('shopperName').value;
-      const contact = document.getElementById('shopperContact').value;
-      const area = document.getElementById('shopperArea').value;
+      const name = sanitizeInput(document.getElementById('shopperName').value);
+      const contact = sanitizeInput(document.getElementById('shopperContact').value);
+      const area = sanitizeInput(document.getElementById('shopperArea').value);
 
       saveWaitlistEntry({ type: 'shopper', name, contact, area });
       showToast('🚀 VIP Early Access confirmed! Welcome to SHKOPA.');
@@ -130,9 +145,9 @@ function initWaitlistForms() {
   if (modalVendorForm) {
     modalVendorForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const storeName = document.getElementById('vendorStoreName').value;
-      const contact = document.getElementById('vendorContact').value;
-      const city = document.getElementById('vendorCity').value;
+      const storeName = sanitizeInput(document.getElementById('vendorStoreName').value);
+      const contact = sanitizeInput(document.getElementById('vendorContact').value);
+      const city = sanitizeInput(document.getElementById('vendorCity').value);
 
       saveWaitlistEntry({ type: 'vendor', storeName, contact, city });
       showToast('🤝 Vendor partner application received! Our team will contact you shortly.');
@@ -147,9 +162,15 @@ function initWaitlistForms() {
   }
 
   function saveWaitlistEntry(entry) {
-    const existing = JSON.parse(localStorage.getItem('shkopa_waitlist') || '[]');
-    existing.push({ ...entry, timestamp: new Date().toISOString() });
-    localStorage.setItem('shkopa_waitlist', JSON.stringify(existing));
+    try {
+      const existing = JSON.parse(localStorage.getItem('shkopa_waitlist') || '[]');
+      if (Array.isArray(existing)) {
+        existing.push({ ...entry, timestamp: new Date().toISOString() });
+        localStorage.setItem('shkopa_waitlist', JSON.stringify(existing.slice(-100))); // Keep last 100 safe entries
+      }
+    } catch (err) {
+      console.warn('LocalStorage save error:', err);
+    }
   }
 }
 
@@ -229,7 +250,7 @@ function initDeliveryCalculator() {
   updateEstimate();
 }
 
-/* Toast System */
+/* Toast System (Safe Text Rendering - No Raw innerHTML) */
 function showToast(message) {
   let container = document.getElementById('toastContainer');
   if (!container) {
@@ -241,7 +262,10 @@ function showToast(message) {
 
   const toast = document.createElement('div');
   toast.className = 'toast';
-  toast.innerHTML = `<span>${message}</span>`;
+  
+  const span = document.createElement('span');
+  span.textContent = message; // Safe text node assignment preventing XSS
+  toast.appendChild(span);
 
   container.appendChild(toast);
 
