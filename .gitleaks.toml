@@ -1,0 +1,40 @@
+# Gitleaks Configuration for SHKOPA
+title = "SHKOPA Secret Scanner Rules"
+
+[allowlist]
+description = "Allowed files and paths"
+paths = [
+  '''\.env\.example''',
+  '''package-lock\.json''',
+  '''\.agents/rules/security\.md'''
+]
+
+[[rules]]
+id = "stripe-secret-key"
+description = "Stripe Secret Key"
+regex = '''(?i)(sk_live_[0-9a-zA-Z]{24,})'''
+tags = ["key", "stripe"]
+
+[[rules]]
+id = "sendgrid-api-key"
+description = "SendGrid API Key"
+regex = '''(SG\.[a-zA-Z0-9_-]{22}\.[a-zA-Z0-9_-]{43})'''
+tags = ["key", "sendgrid"]
+
+[[rules]]
+id = "aws-access-key-id"
+description = "AWS Access Key ID"
+regex = '''(AKIA[0-9A-Z]{16})'''
+tags = ["key", "aws"]
+
+[[rules]]
+id = "generic-api-key"
+description = "Generic API Key or Secret Token"
+regex = '''(?i)(api[_-]?key|secret[_-]?key|auth[_-]?token|private[_-]?key)\s*[:=]\s*["'](?!\s*env\b|\s*your_|\s*YOUR_)[a-zA-Z0-9_\-\.]{16,}["']'''
+tags = ["key", "generic"]
+
+[[rules]]
+id = "env-file-staged"
+description = "Blocked .env file commit"
+regex = '''^\.env$'''
+tags = ["env", "credentials"]
