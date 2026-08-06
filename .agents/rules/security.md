@@ -38,7 +38,8 @@
 
 ## 5. SRR (Small, Reversible, & Reviewable) Development
 
-* **MODULAR SLICES**: Break feature implementation into small, atomic tasks (30–50 lines of code max). Avoid mega-prompts.
+* **DYNAMIC MODULAR SLICES**: Break feature implementation into focused, atomic tasks. While **30–50 lines of code** serves as the target baseline for simple tasks, the slice size may dynamically expand based on the minimum/maximum lines required to accomplish a complete, cohesive single atomic task.
+* **HARD CEILING & MANDATORY SPLIT**: Set an absolute **Hard Limit Ceiling of 150 lines of code** per prompt/task block. If a task's implementation logic or code volume exceeds 150 lines, it **MUST** demand an automatic split into micro-sectioned sub-tasks before proceeding.
 * **MICRO-COMMITS**: Commit code frequently (`git commit -m "feat: description"`) whenever a feature increment passes manual inspection.
 * **ESCAPE HATCH**: If AI changes corrupt the application state, use `git reset --hard HEAD` to instantly revert to the last safe checkpoint instead of entering an endless repair loop.
 * **CODE DIFF INSPECTION**: Always inspect `git diff` before accepting code changes to verify no unasked-for modifications were introduced.
